@@ -56,6 +56,7 @@ const currentTimeEl = document.querySelector('.current-time');
 const durationEl = document.querySelector('.duration');
 
 const music = new Audio('天狗食兔 - 新宝岛 (44秒Live片段).ogg');
+music.preload = 'none'; // 仅在用户点击播放时才加载音频，避免首屏预拉取
 
 // Play/pause toggle
 playBtn.addEventListener('click', () => {
@@ -104,8 +105,9 @@ const galleryItems = [
     '20220522082016_95645.jpg',
     '825FC0C995F7688501E98537E10E2292.jpg',
     'B9F4A28CC25356572B24D568C4EFF406.jpg',
+    'IMG_0835_1.jpg',
     'R-C.jpg',
-    'v2-2ecfd881de325b26e861790b7ebe3216_r.png',
+    'v2-2ecfd881de325b26e861790b7ebe3216_r.jpg',
     '微信图片_20241020204314.jpg',
     '微信图片_20241020204322.jpg',
     '微信图片_20241020204332.jpg',
@@ -118,11 +120,13 @@ function createGalleryItems() {
     galleryItems.forEach(item => {
         const galleryItem = document.createElement('div');
         galleryItem.className = 'gallery-item';
-        
+
         const img = document.createElement('img');
         img.src = item;
         img.alt = 'Gallery image';
-        
+        img.loading = 'lazy';   // 视口外图片延迟加载，加快首屏
+        img.decoding = 'async'; // 不阻塞渲染线程解码
+
         galleryItem.appendChild(img);
         galleryContainer.appendChild(galleryItem);
     });
