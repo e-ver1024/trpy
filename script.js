@@ -115,21 +115,22 @@ const galleryItems = [
     '微信图片_20250319175225.jpg'
 ];
 
-// 创建画廊项
+// 创建画廊项：复制两组相同的图片，配合 keyframes 平移 -50% 实现无缝循环流动
 function createGalleryItems() {
-    galleryItems.forEach(item => {
-        const galleryItem = document.createElement('div');
-        galleryItem.className = 'gallery-item';
+    for (let group = 0; group < 2; group++) {
+        galleryItems.forEach(item => {
+            const galleryItem = document.createElement('div');
+            galleryItem.className = 'gallery-item';
 
-        const img = document.createElement('img');
-        img.src = item;
-        img.alt = 'Gallery image';
-        img.loading = 'lazy';   // 视口外图片延迟加载，加快首屏
-        img.decoding = 'async'; // 不阻塞渲染线程解码
+            const img = document.createElement('img');
+            img.src = item;
+            img.alt = 'Gallery image';
+            img.decoding = 'async'; // 不阻塞渲染线程解码；循环流动需所有图片就位，故不懒加载
 
-        galleryItem.appendChild(img);
-        galleryContainer.appendChild(galleryItem);
-    });
+            galleryItem.appendChild(img);
+            galleryContainer.appendChild(galleryItem);
+        });
+    }
 }
 
 createGalleryItems();
