@@ -100,18 +100,17 @@ function formatTime(seconds) {
 // 创建画廊项并计算所需克隆次数
 const galleryContainer = document.querySelector('.gallery-rows');
 const galleryItems = [
-    'i.img/20220324212123_66c37.jpg',
-    'i.img/20220522082016_95645.jpg',
-    'i.img/825FC0C995F7688501E98537E10E2292.jpg',
-    'i.img/B9F4A28CC25356572B24D568C4EFF406.jpg',
-    'i.img/IMG_0835[1].JPG',
-    'i.img/R-C.jpg',
-    'i.img/v2-2ecfd881de325b26e861790b7ebe3216_r.png',
-    'i.img/微信图片_20241020204314.jpg',
-    'i.img/微信图片_20241020204322.jpg',
-    'i.img/微信图片_20241020204332.jpg',
-    'i.img/微信图片_20241020204503.jpg',
-    'i.img/微信图片_20250319175225.jpg'
+    '20220324212123_66c37.jpg',
+    '20220522082016_95645.jpg',
+    '825FC0C995F7688501E98537E10E2292.jpg',
+    'B9F4A28CC25356572B24D568C4EFF406.jpg',
+    'R-C.jpg',
+    'v2-2ecfd881de325b26e861790b7ebe3216_r.png',
+    '微信图片_20241020204314.jpg',
+    '微信图片_20241020204322.jpg',
+    '微信图片_20241020204332.jpg',
+    '微信图片_20241020204503.jpg',
+    '微信图片_20250319175225.jpg'
 ];
 
 // 创建画廊项
